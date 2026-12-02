@@ -199,6 +199,11 @@ pre code {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
+}
+
+.topbar-right {
+  flex-shrink: 0;
 }
 
 .topbar-center {
@@ -209,6 +214,8 @@ pre code {
 .hub-back-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 4px;
   padding: 5px 10px;
   border-radius: 7px;
   border: 1px solid var(--border);
@@ -217,6 +224,7 @@ pre code {
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.15s;
 }
 
@@ -233,6 +241,7 @@ pre code {
   gap: 10px;
   color: var(--text);
   text-decoration: none;
+  min-width: 0;
 }
 
 .brand:hover {
@@ -258,18 +267,25 @@ pre code {
   display: flex;
   flex-direction: column;
   line-height: 1.15;
+  min-width: 0;
 }
 
 .brand-title {
   font-weight: 700;
   font-size: 14.5px;
   letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-sub {
   font-size: 11px;
   color: var(--text-muted);
   font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .search-box {
@@ -1809,8 +1825,20 @@ tbody tr:last-child td {
 }
 
 @media (max-width: 900px) {
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .topbar-left {
+    flex: 1;
+    gap: 8px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
   .mobile-menu-btn {
     display: grid;
+    flex-shrink: 0;
   }
   .topbar-center {
     display: none;
@@ -1862,5 +1890,28 @@ tbody tr:last-child td {
   }
   .footer-nav-card {
     max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub-back-link {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 15px;
+  }
+  .hub-back-text {
+    display: none;
+  }
+  .brand-mark,
+  .brand-sub {
+    display: none;
+  }
+  .brand-title {
+    font-size: 14px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
   }
 }
