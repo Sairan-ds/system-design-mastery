@@ -765,6 +765,10 @@
   /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
+  const hubBackLink = document.getElementById('hubBackLink');
+  if (hubBackLink && window.location.protocol === 'file:') {
+    hubBackLink.setAttribute('href', '../Sairan-ds.github.io/index.html');
+  }
   initTheme();
   updateProgressUI();
   bindEvents();
