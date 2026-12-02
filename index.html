@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Design Mastery — Инженерный курс уровня Staff+</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Reading Progress -->
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <!-- Mobile Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть навигацию" title="Навигация">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#overview" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">SD</span>
+        <span class="brand-text">
+          <span class="brand-title">System Design Mastery</span>
+          <span class="brand-sub">Staff+ Engineering Track</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Поиск по модулям и урокам..." autocomplete="off" />
+        <kbd class="kbd">/</kbd>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="progress-pill" id="headerProgress" title="Ваш прогресс по курсу">
+        <span class="progress-pill-text">0 / 46</span>
+        <span class="progress-pill-bar"><span class="progress-pill-fill" style="width: 0%"></span></span>
+      </div>
+      <button class="icon-btn" id="notesToggleBtn" aria-label="Личные заметки" title="Заметки к уроку (N)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" aria-label="Переключить тему" title="Сменить тему (T)">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="layout" id="layout">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Содержание курса">
+      <div class="sidebar-top">
+        <button class="nav-overview-btn" id="overviewNavBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <span>Карта курса</span>
+        </button>
+        <div class="sidebar-filters" id="sidebarFilters">
+          <button class="filter-chip active" data-filter="all">Все</button>
+          <button class="filter-chip" data-filter="ready">Готовые</button>
+          <button class="filter-chip" data-filter="done">Пройдено</button>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Article Container -->
+    <main class="main" id="mainContent" tabindex="-1"></main>
+
+    <!-- Right Rail: Table of Contents & Study Tools -->
+    <aside class="right-rail" id="rightRail" aria-label="Навигация по уроку">
+      <div class="rail-sticky">
+        <div class="toc-block" id="tocBlock">
+          <div class="rail-heading">В этом уроке</div>
+          <nav class="toc-list" id="tocList"></nav>
+        </div>
+
+        <div class="shortcuts-block">
+          <div class="rail-heading">Клавиши</div>
+          <div class="shortcut-row"><kbd>/</kbd><span>Поиск по курсу</span></div>
+          <div class="shortcut-row"><kbd>N</kbd><span>Открыть заметки</span></div>
+          <div class="shortcut-row"><kbd>T</kbd><span>Светлая / тёмная тема</span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Slide-over Personal Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Личные заметки к уроку" aria-hidden="true">
+    <div class="notes-header">
+      <div>
+        <div class="notes-eyebrow">Конспект в localStorage</div>
+        <h3 class="notes-title" id="notesTitle">Заметки к уроку</h3>
+      </div>
+      <button class="icon-btn" id="notesCloseBtn" aria-label="Закрыть заметки">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="notes-body">
+      <textarea id="notesTextarea" placeholder="Выписывайте свои мысли, формулы, вопросы для разбора и примеры из своих проектов..."></textarea>
+    </div>
+    <div class="notes-footer">
+      <span class="notes-status" id="notesStatus">Сохраняется автоматически</span>
+      <button class="btn btn-sm btn-secondary" id="exportNotesBtn">Экспорт .md</button>
+    </div>
+  </aside>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Data & Lessons (loaded as plain scripts so index.html works seamlessly via file:// AND http://) -->
+  <script src="lessons/registry.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="lessons/01-system-design-mindset.js"></script>
+  <script src="lessons/02-abstractions-and-primitives.js"></script>
+  <script src="lessons/03-non-functional-requirements.js"></script>
+  <script src="lessons/04-back-of-the-envelope-math.js"></script>
+  <script src="lessons/05-storage-engines.js"></script>
+  <script src="lessons/06-replication.js"></script>
+  <script src="lessons/07-partitioning-sharding.js"></script>
+  <script src="lessons/08-transactions-isolation.js"></script>
+  <script src="lessons/09-consensus-coordination.js"></script>
+  <script src="lessons/10-dns.js"></script>
+  <script src="lessons/11-load-balancers.js"></script>
+  <script src="lessons/12-databases-and-kv-store.js"></script>
+  <script src="lessons/13-cdn.js"></script>
+  <script src="lessons/14-sequencer.js"></script>
+  <script src="lessons/15-distributed-monitoring.js"></script>
+  <script src="lessons/16-distributed-cache.js"></script>
+  <script src="lessons/17-distributed-messaging-queue.js"></script>
+  <script src="lessons/18-pub-sub.js"></script>
+  <script src="lessons/19-rate-limiter.js"></script>
+  <script src="lessons/20-blob-store.js"></script>
+  <script src="lessons/21-distributed-search.js"></script>
+  <script src="lessons/22-distributed-logging.js"></script>
+  <script src="lessons/23-distributed-task-scheduler.js"></script>
+  <script src="lessons/24-sharded-counters.js"></script>
+  <script src="lessons/25-design-tinyurl.js"></script>
+  <script src="lessons/26-design-pastebin.js"></script>
+  <script src="lessons/27-design-twitter-newsfeed.js"></script>
+  <script src="lessons/28-design-instagram.js"></script>
+  <script src="lessons/29-design-youtube-netflix.js"></script>
+  <script src="lessons/30-design-whatsapp.js"></script>
+  <script src="lessons/31-design-typeahead.js"></script>
+  <script src="lessons/32-design-web-crawler.js"></script>
+  <script src="lessons/33-design-google-docs.js"></script>
+  <script src="lessons/34-design-uber.js"></script>
+  <script src="lessons/35-design-google-maps.js"></script>
+  <script src="lessons/36-design-quora.js"></script>
+  <script src="lessons/37-design-ticketmaster.js"></script>
+  <script src="lessons/38-design-payment-system.js"></script>
+  <script src="lessons/39-vector-db-and-rag.js"></script>
+  <script src="lessons/40-llm-serving-infra.js"></script>
+  <script src="lessons/41-design-chatgpt.js"></script>
+  <script src="lessons/42-design-ai-code-assistant.js"></script>
+  <script src="lessons/43-spectacular-failures.js"></script>
+  <script src="lessons/44-resilience-patterns.js"></script>
+  <script src="lessons/45-multi-region-dr.js"></script>
+  <script src="lessons/46-rfc-and-staff-review.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
