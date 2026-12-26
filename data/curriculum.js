@@ -508,6 +508,36 @@ window.SD_COURSE = {
           summary: 'Как перенести навыки System Design из интервью в реальную работу Staff-инженера: структура сильного Design Doc, фиксация альтернатив, план миграции и отката, аргументация компромиссов.',
           topics: ['Зачем нужен Design Doc до написания кода', 'Структура документа: контекст, non-goals, варианты, риски, rollout', 'Как сравнивать альтернативы честно, без подгонки под любимую технологию', 'План миграции данных без простоя (Expand-Contract / Dual Write)', 'Как проводить архитектурное ревью, не превращаясь в блокера'],
           references: ['Will Larson — Staff Engineer', 'Google Engineering Practices — Design Docs']
+        },
+        {
+          id: '47-api-contracts-and-idempotency',
+          number: '47',
+          title: 'Контракты API на масштабе: REST vs gRPC/Protobuf vs GraphQL, идемпотентность и Webhooks',
+          level: 'Staff+',
+          readTime: '35 мин',
+          summary: 'Эволюция API-контрактов при росте команд и ИИ-генерации кода, честный выбор между REST, gRPC и GraphQL, совместимость схем, ключи идемпотентности с in-flight lock, курсорная пагинация и безопасные Webhooks.',
+          topics: ['Contract-First и защита от дрейфа схем (buf breaking, oasdiff)', 'REST vs gRPC/Protobuf vs GraphQL на реальной нагрузке', 'Backward/Forward Compatibility и датированное версионирование', 'Idempotency-Key: In-Flight Lock, SHA-256 тела и TTL', 'Курсорная (keyset) пагинация против OFFSET', 'Надёжные Webhooks: HMAC-подпись, anti-replay и защита от SSRF'],
+          references: ['Stripe Engineering — Designing Robust and Predictable APIs with Idempotency', 'Google API Design Guide (AIP)', 'Standard Webhooks Specification']
+        },
+        {
+          id: '48-tech-debt-and-legacy-migration',
+          number: '48',
+          title: 'Управление техдолгом и миграция legacy: Strangler Fig, риски и язык бизнеса',
+          level: 'Staff+',
+          readTime: '35 мин',
+          summary: 'Как отличать осознанный долг от структурного яда на горячем пути, почему проваливается Big Bang Rewrite, как устроен Strangler Fig с Shadow Traffic и Parity Checks и как защитить 15–20% буфер на языке бизнеса.',
+          topics: ['Таксономия техдолга и правило горячих точек (Churn × Complexity)', 'Почему заморозка фич и Big Bang Rewrite почти всегда проваливаются', 'Strangler Fig, Branch by Abstraction и Anti-Corruption Layer', 'Shadow Traffic (Dark Launch), Parity Checks и Reverse CDC', 'Экономика техдолга: цена промедления против поэтапной миграции', 'Перевод долга на язык бизнеса и постоянный буфер 15–20%'],
+          references: ['Martin Fowler — StranglerFigApplication & TechnicalDebtQuadrant', 'Sam Newman — Monolith to Microservices', 'Adam Tornhill — Your Code as a Crime Scene']
+        },
+        {
+          id: '49-architectural-negotiations-and-adr',
+          number: '49',
+          title: 'Архитектурные переговоры: влияние без власти, работа со стейкхолдерами и ADR',
+          level: 'Staff+',
+          readTime: '35 мин',
+          summary: 'Как Staff-инженер выравнивает 3–5 команд без административной власти: pre-alignment до общего митинга, короткие ADR против тяжёлых RFC, разбор тупиковых холиваров, опции A/B/C для руководства и Disagree and Commit.',
+          topics: ['Влияние без формальной власти и правило отсутствия сюрпризов', 'Цикл принятия сложного решения и pre-alignment 1:1', 'ADR (Architecture Decision Records) против тяжёлых RFC', 'Разбор холиваров: монолит vs микросервисы, выбор БД, SDK vs дублирование', 'Перевод технических компромиссов в опции A / B / C для руководства', 'Disagree and Commit и измеримые Revisit Triggers'],
+          references: ['Michael Nygard — Documenting Architecture Decisions', 'Tanya Reilly — The Staff Engineer’s Path', 'Gregor Hohpe — The Software Architect Elevator']
         }
       ]
     }
